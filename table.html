@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Table</title>
+     <style>
+        /* Gaya untuk merapikan tabel */
+        table {
+            border-collapse: collapse; /* Menyatukan garis pembatas */
+            width: 100%; /* Membuat tabel memenuhi lebar halaman (opsional) */
+        }
+        th, td {
+            border: 1px solid black; /* Memberikan garis pada baris dan kolom */
+            padding: 5px; /* Memberikan jarak teks dengan garis agar rapi */
+            text-align: center; /* Mengatur teks ditengah */
+        }
+        th {
+            background-color: #f2f2f2; /* Memberikan warna latar pada judul kolom */
+        } 
+        h1 {
+          text-align: center;
+          background-color: bisque;
+        }
+    </style>
+</head>
+<body>
+    <h1>Belajar Table</h1>
+    <table style="border: 1px solid black; ">
+      <colgroup>
+        <col span="2" style="background-color: aquamarine;">
+        <col style="background-color: blueviolet;">
+      </colgroup>
+        <thead>
+            <th>Nama Lengkap</th>
+            <th>Pekerjaan</th>
+            <th>umur</th>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Ridhwan Muhammad Zaki</td>
+            <td>Pegawai Kantor</td>
+            <td>23</td>
+          </tr>
+
+          <tr>
+            <td>Zidan Dwi Maulana</td>
+            <td>Pelajar</td>
+            <td>15</td>
+          </tr>
+
+          <tr>
+            <td>Muhammad Zola Wirawan</td>
+            <td>Pelajar</td>
+            <td>9</td>
+          </tr>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -185,5 +185,40 @@ function rp($angka) {
                 </div>
             </form>
         </div>    
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Keterangan</th>
+                        <th>Nominal</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (mysqli_num_rows($data) === 0): ?>
+                        <tr>
+                            <td colspan="4" style="text-align:center; color:#94a3b8;">Belum ada transaksi.</td>
+                        </tr>
+                    <?php else: ?>
+                        <?php while ($row = msqli_fetch_assoc($data)): ?>   
+                            <tr>
+                                <td><?= htmlspecialchars($row["tanggal"]) ?></td>
+                                <td><?= htmlspecialchars($row["keterangan"]) ?></td>
+                                <td class="<?= $row["tipe"] === "masuk" ? "hijau" : "merah" ?>">
+                                    <?= ($row["tipe"] === "masuk" ? "+ " : "- ") . rp($row["nominal"]) ?>
+                                </td>    
+                                <td>
+                                    <a href="?edit=<?= (int) $row["id"] ?>" class="btn btn-edit">Edit</a>
+                                    <a href="?hapus=<?= (int) $row["id"] ?>" class="btn btn-hapus" onclick="return confirm('Hapus data ini?')">Hapus</a>
+                                </td>
+                            </tr> 
+                        <?php endwhile; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </body>
 </html>                          
